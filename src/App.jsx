@@ -12,6 +12,8 @@ function App() {
   });
   
 
+  const inputIsValid = inputValue.duration > 0;
+
 
   function handleChange(field, value) {
     setInputValue((prev) => ({
@@ -24,7 +26,8 @@ function App() {
   return (
     <>
       <TextInput inputValue={inputValue} handleChange={handleChange} />
-      <Results inputValue={inputValue} hasChanged={hasChanged}/>
+      { !inputIsValid && hasChanged && <p className="center error">Please enter valid input values (greater than 0).</p>}
+      { inputIsValid && <Results inputValue={inputValue} hasChanged={hasChanged}/>}
     </>
   );
 }
